@@ -105,4 +105,5 @@ them.
 [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT) and
 [mmarco-mMiniLMv2-L12-H384-v1](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1)
 (Apache-2.0), pinned by revision. Code: MIT. Fonts: Alfa Slab One and
-Source Sans 3 (OFL).
+Source Sans 3 (OFL). The page carries [transformers.js](https://github.com/huggingface/transformers.js)
+(Apache-2.0) and [onnxruntime-web](https://github.com/microsoft/onnxruntime) (MIT).

@@ -134,7 +134,9 @@ h3 { font: 700 1rem/1.4 var(--sans); margin-bottom: 4px; color: var(--ink); }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; line-height: 1.35; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 700; }
-td.n, th.n { text-align: right; padding-right: 20px; white-space: nowrap; }
+td.n, th.n { text-align: right; }
+td.n { white-space: nowrap; }
+@media (max-width: 599px) { th, td { padding: 10px 6px; font-size: 1rem; } }
 tr.used { font-weight: 700; background: var(--tint); }
 td.no { color: var(--soft); }
 @media (min-width: 900px) { .report > header nav { margin-bottom: 72px; } }
