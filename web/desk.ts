@@ -179,7 +179,7 @@ $("up").addEventListener("click", () => { scrollTo(0, 0); question.focus({ preve
 $("back").addEventListener("click", () => { results.scrollIntoView(); list.querySelector<HTMLElement>("a")?.focus({ preventScroll: true }); });
 $("tomark").addEventListener("click", (e) => {
   e.preventDefault();
-  $("isaret").scrollIntoView({ block: "center", behavior: still.matches ? "auto" : "smooth" });
+  $("isaret").scrollIntoView({ block: "center" });
 });
 for (const { soru, found: ready, not } of examples) {
   const b = document.createElement("button");
