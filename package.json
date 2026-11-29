@@ -1,0 +1,10 @@
+{
+  "name": "mevzuat-agent",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "corpus": "node scripts/build-corpus.ts", "typecheck": "tsc", "test": "node --test test/*.test.ts" },
+  "devDependencies": { "@types/node": "^24.19.2", "typescript": "^7.0.2" }
+}
