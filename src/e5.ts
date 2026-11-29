@@ -1,6 +1,4 @@
 // What Node and the browser share about e5's vectors.
-/** Pinned: another model or revision makes other vectors. */
-export const E5 = { id: "Xenova/multilingual-e5-small", dtype: "q8", revision: "761b726dd34fb83930e26aab4e9ac3899aa1fa78" } as const;
 export const SIZE = 384;
 /** The saved file starts with a hash of the model and passages. */
 export const HASH = 32;

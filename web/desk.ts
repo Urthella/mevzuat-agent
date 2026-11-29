@@ -1,6 +1,6 @@
 import examples from "../data/examples.json" with { type: "json" };
 import { addressOf, articleAt, articleHtml, called, type Candidate, candidatesHtml, LAWS, titleOf } from "./view.ts";
-import { CACHE } from "./cache.ts";
+import { CACHE, OURS } from "./cache.ts";
 import type { Reply } from "./worker.ts";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -33,7 +33,15 @@ async function downloaded(): Promise<boolean> {
     return false;
   }
 }
-const offerRemoval = async () => { $("remove").hidden = !(await downloaded()); };
+/** Whole or half, or an older model's. */
+const ours = async () => {
+  try {
+    return (await caches.keys()).filter((k) => k.startsWith(OURS));
+  } catch {
+    return [];
+  }
+};
+const offerRemoval = async () => { $("remove").hidden = !(await ours()).length; };
 
 function show(focus: boolean): void {
   const a = articleAt(location.hash);
@@ -51,7 +59,7 @@ function show(focus: boolean): void {
   $("where").textContent = `${law} sayılı ${LAWS[law]}, ${/^\d/.test(called(a.id)) ? "madde " : ""}${called(a.id)}`;
   const n = $("numeral");
   n.textContent = called(a.id);
-  n.dataset.size = called(a.id).length > 4 ? "long" : called(a.id).length > 2 ? "three" : "";
+  article.dataset.size = n.dataset.size = called(a.id).length > 4 ? "long" : called(a.id).length > 2 ? "three" : "";
   if (!still.matches) n.animate([{ transform: "translateY(18%)" }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
   $("text").innerHTML = articleHtml(a, at < 0 ? undefined : found[at].line);
   $("tomark").hidden = at < 0;
@@ -70,6 +78,7 @@ function show(focus: boolean): void {
 function present(candidates: Candidate[], about: string): void {
   found = candidates;
   results.hidden = false;
+  $<HTMLDetailsElement>("ready").open = false;
   note.textContent = about;
   note.hidden = !about;
   // On a phone the list is the answer to the click: opening the first article would scroll past it.
@@ -91,12 +100,25 @@ function stop(message = ""): void {
   worker = undefined;
   asked++;
   running.hidden = true;
+  void offerRemoval();
   error.textContent = message;
 }
 
+function asks(): boolean {
+  error.textContent = "";
+  if (/\p{L}/u.test(question.value)) return true;
+  error.textContent = "Önce sorunuzu yazın.";
+  question.focus();
+  return false;
+}
+
 function run(): void {
+  if (!asks()) return;
   consent.hidden = true;
   results.hidden = true;
+  // The last question's marks don't belong beside this one.
+  found = [];
+  show(false);
   running.hidden = false;
   bar.removeAttribute("value");
   status.textContent = "Hazırlanıyor";
@@ -106,6 +128,7 @@ function run(): void {
   worker.onerror = () => stop("Arama başlatılamadı. Sayfayı yenileyip yeniden deneyin.");
   worker.onmessage = ({ data }: MessageEvent<Reply>) => {
     if (data.kind === "progress") {
+      if (data.id !== undefined && data.id !== id) return;
       bar.max = data.of;
       bar.value = data.done;
       const stage = data.step === "load" ? "Modeller yükleniyor" : "Maddeler okunuyor";
@@ -118,26 +141,23 @@ function run(): void {
     void offerRemoval();
     if (data.kind === "failed") {
       // A worker that failed while loading holds half a model.
-      stop(`Arama tamamlanamadı: ${data.message}. Bağlantınızı denetleyip yeniden deneyin.`);
+      stop("Arama tamamlanamadı. Bağlantınızı ve boş yerinizi denetleyip yeniden deneyin.");
       return;
     }
     present(data.found, "");
   };
+  $("stop").focus();
   worker.postMessage({ id, question: question.value.trim() });
 }
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  error.textContent = "";
-  if (!/\p{L}/u.test(question.value)) {
-    error.textContent = "Önce sorunuzu yazın.";
-    question.focus();
-    return;
-  }
+  if (!asks()) return;
   if (worker || (await downloaded())) run();
   else {
     consent.hidden = false;
-    $("yes").focus();
+    // Not the button: a second Enter would start the download.
+    $("consent-title").focus();
   }
 });
 question.addEventListener("keydown", (e) => {
@@ -151,10 +171,11 @@ $("no").addEventListener("click", () => { consent.hidden = true; question.focus(
 $("stop").addEventListener("click", () => { stop(); question.focus(); });
 $("remove").addEventListener("click", async () => {
   stop();
-  await caches.delete(CACHE);
+  for (const k of await ours()) await caches.delete(k);
   await offerRemoval();
   error.textContent = "İndirilen modeller bu tarayıcıdan silindi.";
 });
+$("up").addEventListener("click", () => { scrollTo(0, 0); question.focus({ preventScroll: true }); });
 $("back").addEventListener("click", () => { results.scrollIntoView(); list.querySelector<HTMLElement>("a")?.focus({ preventScroll: true }); });
 $("tomark").addEventListener("click", (e) => {
   e.preventDefault();
@@ -177,4 +198,5 @@ for (const { soru, found: ready, not } of examples) {
 addEventListener("hashchange", () => show(true));
 addEventListener("popstate", () => show(false));
 void offerRemoval();
-show(false);
+// A shared link opens at its article, also on a phone, where the search is above it.
+show(!!articleAt(location.hash));

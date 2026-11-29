@@ -13,6 +13,8 @@ import { describe, type Found, SCOPE, search, shown } from "./search.ts";
 
 const PROJECT = "mevzuat-agent";
 const ALL = 1000;
+/** How long the user may take to answer. */
+const PATIENCE = 600_000;
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
 const fail = (t: string) => ({ ...text(t), isError: true });
 
@@ -47,22 +49,26 @@ export function createServer(store: MemoryStore, find: (question: string) => Pro
   server.registerTool("remember", {
     description: "Keeps one fact about the user's situation, on this computer only, after asking the user. Never for health, identity numbers or other sensitive data.",
     inputSchema: { bilgi: z.string().trim().min(1).max(300) },
-  }, async ({ bilgi }) => {
+  }, async ({ bilgi: said }) => {
+    // One plain line: what the user is shown is all that is saved.
+    const bilgi = said.replace(/[\p{C}\s]+/gu, " ").trim();
+    if (!bilgi) return fail("Kaydedilmedi: bilgi boş.");
     const kind = sensitive(bilgi);
     if (kind) return fail(`Kaydedilmedi: özel nitelikli veri (${kind}) saklanmaz.`);
     if (!server.server.getClientCapabilities()?.elicitation) return fail("Kaydedilmedi: bu istemci kullanıcıya soramıyor, sormadan kayıt yapılmaz.");
     const reply = await server.server.elicitInput({
       message: `Bu bilgi bu bilgisayarda saklansın mı? Sonra görebilir ve silebilirsiniz.\n\n${bilgi}`,
       requestedSchema: { type: "object", properties: { kaydet: { type: "boolean", title: "Sakla", default: false } }, required: ["kaydet"] },
-    });
+    }, { timeout: PATIENCE });
     if (reply.action !== "accept" || reply.content?.kaydet !== true) return text("Kaydedilmedi: kullanıcı istemedi.");
     return text(`#${store.remember(PROJECT, bilgi).id} olarak saklandı.`);
   });
 
   server.registerTool("memories", {
     description: "Everything kept about the user, with numbers.",
+    outputSchema: { kept: z.array(z.object({ no: z.number().int(), text: z.string() })) },
     annotations: { readOnlyHint: true },
-  }, () => text(mine().map((m) => `#${m.id} ${m.content}`).join("\n") || "Saklanan bilgi yok."));
+  }, () => ({ ...text(mine().map((m) => `#${m.id} ${m.content}`).join("\n") || "Saklanan bilgi yok."), structuredContent: { kept: mine().map((m) => ({ no: m.id, text: m.content })) } }));
 
   server.registerTool("forget", {
     description: "Deletes one kept fact by its number.",
@@ -73,9 +79,11 @@ export function createServer(store: MemoryStore, find: (question: string) => Pro
   return server;
 }
 
-export const MEMORY = process.env.MEVZUAT_MEMORY ?? join(homedir(), ".mevzuat-agent", "memory.db");
+const MEMORY = process.env.MEVZUAT_MEMORY ?? join(homedir(), ".mevzuat-agent", "memory.db");
 
 if (import.meta.main) {
+  // For the user's eyes only, where the system knows such modes.
+  process.umask(0o077);
   let ready: ReturnType<typeof models> | undefined;
   const find = async (q: string) => {
     ready ??= models();

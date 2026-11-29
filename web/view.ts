@@ -30,7 +30,7 @@ export function articleHtml(a: Article, marked?: number): string {
 }
 
 export function candidatesHtml(found: Candidate[], open?: string): string {
-  return found.map(({ id }) => `<li><a href="${esc(addressOf(id))}"${id === open ? ' aria-current="true"' : ""}><b>${esc(called(id))}</b><span>${esc(titleOf(byId.get(id)!))}<small>${LAWS[id.split("/")[0]]}</small></span></a></li>`).join("");
+  return found.map(({ id }) => `<li><a data-law="${id.split("/")[0]}" href="${esc(addressOf(id))}"${id === open ? ' aria-current="true"' : ""}><b>${esc(called(id))}</b><span>${esc(titleOf(byId.get(id)!))}<small>${LAWS[id.split("/")[0]]}</small></span></a></li>`).join("");
 }
 
 export const perQuestion = (questions: { id: string; soru: string }[], before: { misses: string[] }, after: { misses: string[] }) =>

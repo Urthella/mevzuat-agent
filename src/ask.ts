@@ -6,7 +6,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { ElicitRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { answer, type Law } from "./agent.ts";
-import { ask } from "./llm.ts";
+import { asker } from "./llm.ts";
 import { layout, SCOPE } from "./search.ts";
 
 const USAGE = `usage: node src/ask.ts "soru"
@@ -33,7 +33,8 @@ async function main(args: string[]): Promise<string> {
   if (first === "--bellek") return (await call("memories")).text;
   if (first === "--unut") return (await call("forget", { no: Number(rest[0]) })).text;
   if (first === "--hatirla") return (await call("remember", { bilgi: rest.join(" ") })).text;
-  const kept = (await call("memories")).text.split("\n").flatMap((l) => /^#\d+ (.+)/.exec(l)?.[1] ?? []);
+  const ask = asker();
+  const kept = ((await call("memories")).data.kept as { text: string }[]).map((m) => m.text);
   const laws = await answer(args.join(" ").trim(), kept, async (soru) => (await call("search_law", { soru })).data.found as Law[], async (prompt, kind) => {
     try {
       return await ask(prompt, kind);

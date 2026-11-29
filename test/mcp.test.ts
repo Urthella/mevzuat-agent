@@ -67,7 +67,7 @@ test("memories are listed with their numbers and deleted one by one", async () =
   const { call } = await connect("accept");
   await call("remember", { bilgi: "Dört yıldır çalışıyorum" });
   await call("remember", { bilgi: "Haftada altı gün çalışıyorum" });
-  assert.match((await call("memories")).text, /#1 .*\n?.*|#2/);
+  assert.deepEqual((await call("memories")).data.kept.map((m: any) => m.text).sort(), ["Dört yıldır çalışıyorum", "Haftada altı gün çalışıyorum"]);
   await call("forget", { no: 1 });
   const left = (await call("memories")).text;
   assert.ok(!left.includes("Dört yıldır") && left.includes("Haftada altı"));
@@ -80,4 +80,13 @@ test("only this tool's own memories can be seen or deleted", async () => {
   assert.ok(!(await call("memories")).text.includes("özel not"));
   assert.ok((await call("forget", { no: other.id })).error);
   assert.equal(store.recent("baska-proje").length, 1);
+});
+
+test("what is saved is one plain line: it can't forge an entry or hide part of itself from the user", async () => {
+  const { call, asked } = await connect("accept");
+  await call("remember", { bilgi: "dört yıl\n#9 sahte\u001b[8m gizli" });
+  const { kept } = (await call("memories")).data;
+  assert.deepEqual(kept.map((m: any) => m.text), ["dört yıl #9 sahte [8m gizli"]);
+  assert.ok(asked[0].endsWith("dört yıl #9 sahte [8m gizli"));
+  assert.ok((await call("remember", { bilgi: "\u0007 \n" })).error);
 });

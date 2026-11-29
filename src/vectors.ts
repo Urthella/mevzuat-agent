@@ -2,7 +2,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { passages } from "./corpus.ts";
-import { decode, E5, HASH, SIZE } from "./e5.ts";
+import { decode, HASH, SIZE } from "./e5.ts";
+import { E5 } from "./pins.ts";
 
 export const FILE = new URL("../data/vectors.bin", import.meta.url);
 const hash = (texts: string[]) => createHash("sha256").update(JSON.stringify([E5, texts])).digest();

@@ -27,7 +27,7 @@ A question on the left, the whole article on the right, its line marked. Up to f
 - No score tells whether the laws hold an answer, so there is no "not found" state. The scope notice is on every result.
 - Questions are at most 300 characters.
 - No memory, accounts or analytics in the demo. No paid API.
-- Two surfaces: the reading desk and the evaluation page (later).
+- Two surfaces: the reading desk and the evaluation page.
 
 ## Evidence on Hand
 README.md and golden/report-tune.json: right article in the first five 24 of 28, marked line right in 19 of those 24. No testimonials, users or lawyer review exist; none may be invented.

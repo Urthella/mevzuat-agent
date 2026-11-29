@@ -5,11 +5,24 @@ import { answer, fit, type Law } from "../src/agent.ts";
 const laws: Law[] = [{ id: "4857/41", heading: "Fazla çalışma ücreti", lines: ["bir", "iki", "üç"], line: 2, footnotes: [] }, { id: "4857/53", heading: "İzin", lines: ["dört"], line: 0, footnotes: [] }];
 const searches = (seen: string[] = []) => async (q: string) => { seen.push(q); return q === "fazla çalışma ücreti" ? [laws[0]] : [laws[1], laws[0]]; };
 
-test("the model's other wordings are searched too, and an article several searches found comes first", async () => {
+test("the model's other wordings are searched too", async () => {
   const seen: string[] = [];
   const r = await answer("mesai?", [], searches(seen), async (_p, kind) => (kind === "wordings" ? { aramalar: ["fazla çalışma ücreti"] } : { satir: 1 }));
   assert.deepEqual(seen, ["mesai?", "fazla çalışma ücreti"]);
-  assert.equal(r[0].id, "4857/41");
+  assert.equal(r.length, 2);
+});
+
+test("wordings can't push out the question's own first three, however they agree", async () => {
+  const law = (n: number): Law => ({ id: `4857/${n}`, heading: "", lines: ["x"], line: 0, footnotes: [] });
+  const r = await answer("mesai?", [], async (q) => (q === "mesai?" ? [1, 2, 3, 4, 5].map(law) : [6, 7, 8, 9, 10].map(law)), async (_p, kind) => (kind === "wordings" ? { aramalar: ["a", "b"] } : {}));
+  assert.deepEqual(r.slice(0, 3).map((l) => l.id), ["4857/1", "4857/2", "4857/3"]);
+  assert.equal(r.length, 5);
+});
+
+test("kept facts fit a budget too, the newest first", async () => {
+  let prompt = "";
+  await answer("mesai?", ["yeni", ...Array.from({ length: 999 }, () => "x".repeat(300))], searches(), async (p, kind) => { if (kind === "wordings") prompt = p; return {}; });
+  assert.ok(prompt.length < 3000 && prompt.includes("yeni"));
 });
 
 test("the model only moves the mark; nothing it writes is shown", async () => {

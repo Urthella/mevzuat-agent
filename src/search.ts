@@ -6,9 +6,9 @@ import { dot } from "./e5.ts";
 
 export const SCOPE = `Yalnızca 4857 (İş), 6502 (Tüketici) ve 6698 (KVKK) sayılı kanunlarda arandı; metinler ${fetched} tarihinde alındı. Bunlar aday maddelerdir: cevap başka bir kanunda veya yönetmelikte olabilir. Hukuki tavsiye değildir.`;
 const NEAR = 40;
-const SHOWN = 5;
+export const SHOWN = 5;
 /** The reranker reads 384 tokens of question and passage together: a long question pushes the law out. */
-const LONGEST = 300;
+export const LONGEST = 300;
 
 export interface Models {
   vectors: Float32Array[];

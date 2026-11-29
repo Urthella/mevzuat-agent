@@ -14,8 +14,9 @@ export function reportPage(): string {
   const n = (x: number) => Math.round(x * asked.length);
   const used = of("e5 + mmarco");
   const table = NAMES.map(([key, label]) => `<tr${key === used.name ? ' class="used"' : ""}><td>${label}</td><td class="n">${n(of(key).r1)}</td><td class="n">${n(of(key).r5)}</td></tr>`).join("");
+  const { five, line } = read("report-agent-tune.json").find((r: { name: string }) => r.name === "search alone");
   const yes = (b: boolean) => (b ? "<td>buldu</td>" : '<td class="no">bulamadı</td>');
   const each = perQuestion(asked, of("bm25 article"), used).map((q) => `<tr><td>${esc(q.soru)}</td>${yes(q.before)}${yes(q.after)}</tr>`).join("");
   return readFileSync(new URL("./report.html", import.meta.url), "utf8")
-    .replaceAll("{{hits}}", String(n(used.r5))).replaceAll("{{of}}", String(asked.length)).replace("{{table}}", () => table).replace("{{each}}", () => each);
+    .replaceAll("{{hits}}", String(n(used.r5))).replaceAll("{{of}}", String(asked.length)).replaceAll("{{five}}", String(five)).replaceAll("{{line}}", String(line)).replace("{{table}}", () => table).replace("{{each}}", () => each);
 }

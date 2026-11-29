@@ -1,13 +1,15 @@
 // What memory refuses: identity numbers and the special kinds of data in KVKK article 6.
-// shortcut: a word list catches the plain cases only, which is why the user is also shown the text and asked.
-/** Matched on lower-case words with one space before each and after the last. */
+// shortcut: a word list catches plain wordings only, so the user is also shown the text and asked; a local classifier once memory holds more than a few lines.
+/** Matched on lower-case words, i for both i and ı, with one space before each and after the last. */
 const KINDS: [string, RegExp][] = [
-  ["sağlık", / (hastayım|hastasıyım|hastalığım|hamile|gebe|engelli|kanser|diyabet|şeker hasta|depresyon|psikiyatri|ameliyat|tedavi|raporluyum|teşhis|hiv |ilaç kullan)/],
-  ["inanç veya köken", / (dinim|mezhebim|ırkım|etnik|inancım) /],
-  ["siyasi görüş, dernek veya sendika", / (sendika|siyasi görüş|parti üye|dernek üye|vakıf üye)/],
-  ["mahkûmiyet", / (hükümlü|sabıka|mahkum|mahkûm)/],
-  ["cinsel hayat", / cinsel/],
-  ["biyometrik veya genetik", / (parmak izi|yüz tanıma|retina|genetik|dna )/],
+  ["sağlık", / (hastayim|hastasi(yim| ol)|hastaligi|hamile|gebe|engelli(yim|ler)? |kanser|diyabet|şeker hasta|astim |depresyon|psikiyatri|ameliyat|tedavi|raporluyum|teşhis|hiv |aids |ilaç kullan)/],
+  ["ırk veya etnik köken", / (irkim|etnik|kürdüm|türküm|ermeniyim|rumum|çerkesim|arabim|lazim |romanim) ?/],
+  ["inanç", / (dinim|mezheb|inancim|alevi|sünni|müslüman|hristiyan|hiristiyan|yahudi|ateist|deist) ?/],
+  ["kılık kıyafet", / (başörtü|türban|çarşaf giy|peçe)/],
+  ["siyasi görüş, dernek veya sendika", / (sendika|siyasi|parti(ye|si)? üye|partili|dernek|derneği|vakif üye|(chp|akp|ak parti|mhp|hdp|dem|iyi parti|tip|tkp) (üye|li))/],
+  ["mahkûmiyet", / (hükümlü|sabika|mahkum|mahkûm|hapis|cezaevi|denetimli serbest)/],
+  ["cinsel hayat", /(cinsel| lezbiyen| gey | biseksüel| trans(im|seksüel| bireyi))/],
+  ["biyometrik veya genetik", / (parmak iz|yüz tanima|retina|genetik|dna )/],
 ];
 const isIdentity = (d: string): boolean => {
   if (!/^[1-9]\d{10}$/.test(d)) return false;
@@ -19,7 +21,12 @@ const isIdentity = (d: string): boolean => {
 
 /** The kind of data that must not be kept, if any. */
 export function sensitive(text: string): string | undefined {
-  if ((text.match(/\d(?:[ .-]?\d)+/g) ?? []).some((run) => isIdentity(run.replace(/\D/g, "")))) return "kimlik numarası";
-  const words = ` ${text.toLocaleLowerCase("tr").replace(/[^\p{L}\p{M}\d]+/gu, " ")} `;
+  // Eleven digits in any run of neighbouring numbers, however they are spaced.
+  for (const [run] of text.matchAll(/\d(?:[^\p{L}\d]*\d)*/gu)) {
+    const digits = run.replace(/\D/g, "");
+    const starts = [...run.matchAll(/\d+/g)].reduce<number[]>((at, [group]) => [...at, at.at(-1)! + group.length], [0]);
+    if (starts.some((s) => starts.includes(s + 11) && isIdentity(digits.slice(s, s + 11)))) return "kimlik numarası";
+  }
+  const words = ` ${text.toLocaleLowerCase("tr").replaceAll("ı", "i").replace(/[^\p{L}\p{M}\d]+/gu, " ")} `;
   return KINDS.find(([, re]) => re.test(words))?.[0];
 }

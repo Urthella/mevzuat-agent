@@ -50,7 +50,7 @@ test("a number keeps its letter: 47/A isn't 47", () => {
 });
 
 test("an address leads to its article, Turkish letters too; a wrong or repealed one to none", () => {
-  for (const id of ["4857/41", "6698/geçici-1"]) if (articles.some((a) => a.id === id)) assert.equal(articleAt(addressOf(id))?.id, id);
+  for (const id of ["4857/41", "6698/geçici-2", "6502/47/A"]) assert.equal(articleAt(addressOf(id))?.id, id);
   for (const bad of ["", "#", "#4857/9999", "#4857/33", "#%E0%A4%A"]) assert.equal(articleAt(bad), undefined);
 });
 

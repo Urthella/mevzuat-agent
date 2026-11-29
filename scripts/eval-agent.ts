@@ -2,10 +2,11 @@
 import { writeFileSync } from "node:fs";
 import { answer } from "../src/agent.ts";
 import { golden } from "../src/golden.ts";
-import { ask } from "../src/llm.ts";
+import { asker } from "../src/llm.ts";
 import { models } from "../src/models.ts";
 import { search, type Shown, shown } from "../src/search.ts";
 
+const ask = asker();
 const held = process.argv.includes("--held-out");
 const questions = golden.filter((q) => q.split === (held ? "test" : "tune") && q.madde);
 const m = await models();
