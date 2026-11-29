@@ -5,7 +5,7 @@ import { reportPage } from "../web/report.ts";
 
 test("the evaluation page says what the questions were used for, and shows no held-out question", () => {
   const page = reportPage();
-  assert.ok(page.includes("24/28") && page.includes("ayar"));
+  assert.ok(page.includes("10/12") && page.includes("24") && page.includes("ayar"));
   assert.doesNotMatch(page, /\{\{/);
   for (const q of golden) assert.equal(page.includes(q.soru.replaceAll('"', "&quot;")), q.split === "tune" && !!q.madde);
 });

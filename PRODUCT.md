@@ -19,7 +19,7 @@ Takes a question in plain Turkish and finds candidate articles in three laws (48
 It never states an answer. It only marks the line to start reading from, and publishes how often it is wrong.
 
 ## Operating Context
-A question on the left, the whole article on the right, its line marked. Up to five candidates. Results of example questions ship with the page. Searching one's own question needs about 300 MB of models once; the page says so and asks before downloading. After that it runs in the browser, and the question never leaves the device.
+A question on the left, the whole article on the right, its line marked. Up to five candidates. Results of example questions ship with the page. Searching one's own question needs about 285 MB of models once; the page says so and asks before downloading. After that it runs in the browser, and the question never leaves the device.
 
 ## Capabilities and Constraints
 - 268 articles, 250 in force, from mevzuat.gov.tr as fetched on 2026-11-29. Footnotes are part of an article.
