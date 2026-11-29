@@ -9,8 +9,11 @@
   },
   "scripts": {
     "corpus": "node scripts/build-corpus.ts",
+    "vectors": "node scripts/build-vectors.ts",
+    "eval": "node scripts/eval.ts",
+    "gate": "node scripts/gate.ts",
     "typecheck": "tsc",
-    "eval": "node scripts/eval.ts", "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
@@ -18,5 +21,6 @@
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.0"
-  }
+  },
+  "description": "Finds candidate articles in three Turkish laws for a plain-language question, measured on a golden set fixed before the search was written"
 }

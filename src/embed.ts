@@ -14,4 +14,3 @@ export async function embed(kind: "query" | "passage", texts: string[]): Promise
   for (const t of texts) out.push(Float32Array.from((await run(`${kind}: ${t}`, { pooling: "mean", normalize: true })).data as Float32Array));
   return out;
 }
-export const dot = (a: Float32Array, b: Float32Array) => a.reduce((s, x, i) => s + x * b[i], 0);

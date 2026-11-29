@@ -3,9 +3,10 @@
 import { writeFileSync } from "node:fs";
 import { Bm25, stem5, tokenize } from "../src/bm25.ts";
 import { articles, byBest, golden, passages } from "../src/corpus.ts";
-import { dot, embed } from "../src/embed.ts";
+import { embed } from "../src/embed.ts";
 import { measure, rrf } from "../src/metrics.ts";
 import { type Reranker, reranker } from "../src/rerank.ts";
+import { dot } from "../src/vectors.ts";
 
 const split = process.argv.includes("--held-out") ? "test" : "tune";
 const questions = golden.filter((q) => q.split === split);
