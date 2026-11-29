@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { byBest } from "../src/corpus.ts";
 import { passages } from "../src/corpus.ts";
 import { gate } from "../src/gate.ts";
 import { SCOPE, describe, search } from "../src/search.ts";
@@ -22,8 +23,7 @@ test("the passage the reranker likes comes first, with its whole article and the
   const overtime = passages.findIndex((p) => p.line.startsWith("Fazla saatlerle çalışmak için"));
   const [first] = await search("soru", models([rest, overtime], "Fazla saatlerle"));
   assert.equal(first.article.id, "4857/41");
-  assert.equal(first.line, "Fazla saatlerle çalışmak için işçinin onayının alınması gerekir.");
-  assert.ok(first.article.text.split("\n").includes(first.line));
+  assert.equal(first.article.text.split("\n")[first.line], "Fazla saatlerle çalışmak için işçinin onayının alınması gerekir.");
 });
 
 test("only the 40 nearest passages are read again, and at most five articles shown, each once", async () => {
@@ -51,5 +51,31 @@ test("the saved vectors are of these passages and unit length; others are refuse
 });
 
 test("the gate closes when recall falls below the baseline, and only then", () => {
-  assert.deepEqual([23, 24, 25].map((hits) => gate(hits, 24).open), [false, true, true]);
+  assert.deepEqual([23, 24, 25].map((hits) => gate(hits, { recallAt5: 24, of: 28 }, 28).open), [false, true, true]);
+});
+
+test("an article takes its best passage's score", () => {
+  assert.deepEqual(byBest<{ id: string }>([1, 5, 3], [{ id: "a" }, { id: "b" }, { id: "a" }]), [{ id: "b", score: 5 }, { id: "a", score: 3 }]);
+});
+
+test("a line that only notes a repeal or annulment isn't a passage", () => {
+  for (const p of passages) assert.doesNotMatch(p.line, /^(\(\d+\) )?\([^()]*(Mülga|İptal)[^()]*\)$/);
+});
+
+test("exactly one line is marked, even where an article repeats itself", async () => {
+  const lines = passages.filter((p) => p.id === "6502/77").map((p) => p.line);
+  const twice = lines.find((l, i) => lines.indexOf(l) !== i)!;
+  const text = describe(await search("soru", models([passages.findIndex((p) => p.id === "6502/77" && p.line === twice)], twice)));
+  assert.equal(text.split("\n").filter((l) => l.startsWith("  > ")).length, 5);
+});
+
+test("a question too long for the reranker, or with no words, is refused; so is a broken score", async () => {
+  const m = models([0], "x");
+  await assert.rejects(search("a".repeat(301), m), /300/);
+  await assert.rejects(search(" ?? ", m), /soru/);
+  await assert.rejects(search("soru", { ...m, rerank: async (_, t) => t.map(() => NaN) }), /puan/);
+});
+
+test("a gate over another number of questions stays shut", () => {
+  assert.equal(gate(24, { recallAt5: 24, of: 28 }, 24).open, false);
 });

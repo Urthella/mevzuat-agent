@@ -1,19 +1,20 @@
 import { readFileSync } from "node:fs";
 import type { Article } from "./parse.ts";
 
-const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
-/** Articles in force: a repealed one is never an answer. */
-const corpus: { fetched: string; articles: Article[] } = read("../data/corpus.json");
+const corpus: { fetched: string; articles: Article[] } = JSON.parse(readFileSync(new URL("../data/corpus.json", import.meta.url), "utf8"));
 export const fetched = corpus.fetched;
+/** Articles in force: a repealed one is never an answer. */
 export const articles = corpus.articles.filter((a) => !a.repealed);
-export interface Question { id: string; split: "tune" | "test"; soru: string; madde?: string; alinti?: string; tuzak?: string }
-export const golden: Question[] = read("../golden/golden.json");
 
+const NOTE = /^(\(\d+\) )?\([^()]*(Mülga|İptal)[^()]*\)$/;
 /** An article's lines, each with its heading, for matching one rule rather than the whole article. */
-export const passages = articles.flatMap((a) => a.text.split("\n").map((l) => ({ id: a.id, line: l, text: `${a.heading}: ${l}` })));
-/** Article ids by their best passage's score. */
-export function byBest(scores: number[], of: { id: string }[] = passages): { id: string; score: number }[] {
-  const best = new Map<string, number>();
-  scores.forEach((s, i) => best.set(of[i].id, Math.max(best.get(of[i].id) ?? -Infinity, s)));
-  return [...best].map(([id, score]) => ({ id, score })).sort((a, b) => b.score - a.score);
+export const passages = articles.flatMap((a) => a.text.split("\n").flatMap((line, at) => (NOTE.test(line) ? [] : [{ id: a.id, at, line, text: `${a.heading}: ${line}` }])));
+
+/** Articles by their best passage's score. */
+export function byBest<P extends { id: string }>(scores: number[], of: P[]): (P & { score: number })[] {
+  const best = new Map<string, P & { score: number }>();
+  scores.forEach((score, i) => {
+    if (score > (best.get(of[i].id)?.score ?? -Infinity)) best.set(of[i].id, { ...of[i], score });
+  });
+  return [...best.values()].sort((a, b) => b.score - a.score);
 }

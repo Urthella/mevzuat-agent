@@ -1,11 +1,13 @@
-// The passages' e5 vectors, saved as 8-bit numbers behind a hash of the passages they're of.
+// The passages' e5 vectors, saved as 8-bit numbers behind a hash of the model and passages.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { passages } from "./corpus.ts";
 
+/** Pinned: another model or revision makes other vectors. */
+export const E5 = { id: "Xenova/multilingual-e5-small", dtype: "q8", revision: "761b726dd34fb83930e26aab4e9ac3899aa1fa78" } as const;
 const SIZE = 384;
 export const FILE = new URL("../data/vectors.bin", import.meta.url);
-const hash = (texts: string[]) => createHash("sha256").update(JSON.stringify(texts)).digest();
+const hash = (texts: string[]) => createHash("sha256").update(JSON.stringify([E5, texts])).digest();
 
 export const dot = (a: Float32Array, b: Float32Array) => a.reduce((s, x, i) => s + x * b[i], 0);
 

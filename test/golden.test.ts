@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { type Question, golden } from "../src/golden.ts";
 import type { Article } from "../src/parse.ts";
 
-interface Question { id: string; split: "tune" | "test"; soru: string; madde?: string; alinti?: string; tuzak?: string }
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
-const golden: Question[] = read("../golden/golden.json");
 const articles = new Map((read("../data/corpus.json").articles as Article[]).map((a) => [a.id, a]));
 
 test("40 answerable and 10 trap questions, 15 of them held out, none twice", () => {

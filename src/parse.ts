@@ -60,9 +60,9 @@ export function parseLaw(law: number, html: string): Article[] {
       id: `${law}/${kind}${number}`,
       law,
       heading: heading.replace(MARK, "").trim(),
-      // One footnote mark on the page lost its brackets.
-      text: raw.replace(MARK, "").replace(/(\p{L}\.)\d+$/gmu, "$1"),
-      repealed: /^[^(]*\(Mülga:[^)]*\)$/.test(raw.replace(MARK, "").trim()),
+      // Some footnote marks on the pages lost their brackets.
+      text: raw.replace(MARK, "").replace(/(\p{L}\.(?=\d+$)|\(…\))\d+/gmu, "$1"),
+      repealed: /^[^(]*\(Mülga\s*:[^)]*\)$/.test(raw.replace(MARK, "").trim()),
       footnotes: [...new Set(cited.filter((f) => f !== undefined))],
     };
   });

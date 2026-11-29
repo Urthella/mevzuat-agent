@@ -8,10 +8,10 @@ whole, with its footnotes, and never states an answer of its own.
 
 ```sh
 npm ci
-node src/main.ts Patron bana sormadan mesaiye bırakabilir mi?
+node src/main.ts Fazla mesai ücreti ne kadar?
 ```
 
-Needs Node 24. The first run downloads two models, about 240 MB; after that it works offline, with
+Needs Node 24. The first run downloads two models, about 260 MB; after that it works offline, with
 no API key.
 
 ## Why it doesn't answer
@@ -47,15 +47,18 @@ held out and have not been run yet. On the other 28 with an answer:
 
 ## How it's checked
 
-- The text is mevzuat.gov.tr's own, fetched 2026-11-29 and kept in `data/raw`: 268 articles, 251 in
+- The text is mevzuat.gov.tr's own, fetched 2026-11-29 and kept in `data/raw`: 268 articles, 250 in
   force. Tests check that each number is there once and that tables after the last article stay out.
 - Each quote must be in its article, word for word, and in no other.
 - `npm run gate` runs the real models on the tuning questions in CI, and a change that finds the
-  right article in the first five less often than the baseline can't merge.
+  right article in the first five less often than the baseline fails. A pull request is judged by
+  main's questions and baseline, so it can't lower its own bar there; its code can still be read by
+  a person before merging.
 
 ## Limits
 
 - Three laws, as they stood on one day. No regulations, case law or other laws.
+- The longest article line (4857/30) is cut when the reranker reads it.
 - Amounts in the text may be out of date: they're revalued yearly, sometimes only in a footnote.
   The yearly table of 6502's fines isn't included.
 

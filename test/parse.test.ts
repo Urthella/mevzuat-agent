@@ -24,6 +24,7 @@ test("a heading belongs to the article after it", () => {
 test("text survives: lists, an article with no dash, and the last one without the amendment table", () => {
   assert.match(find(4857, "17").text, /d\) İşi üç yıldan fazla sürmüş işçi için.*\nfeshedilmiş sayılır\.$|feshedilmiş sayılır\./s);
   assert.equal(find(4857, "87").repealed, true);
+  assert.equal(find(4857, "33").repealed, true, "printed with a space: (Mülga : ...)");
   assert.equal(find(4857, "53").repealed, false);
   assert.equal(find(4857, "122").text, "Madde 122 - Bu Kanun hükümlerini Bakanlar Kurulu yürütür.");
 });
@@ -31,7 +32,7 @@ test("text survives: lists, an article with no dash, and the last one without th
 test("footnotes come with the article that cites them, and their marks leave its text", () => {
   const fines = find(6698, "18");
   assert.ok(fines.footnotes.some((f) => f.includes("7499 sayılı Kanunun 35 inci maddesi")));
-  for (const n of [4857, 6502, 6698]) for (const a of law(n)) assert.doesNotMatch(a.text + a.heading, /\[\d+\]|&[a-z]+;|<|�/);
+  for (const n of [4857, 6502, 6698]) for (const a of law(n)) assert.doesNotMatch(a.text + a.heading, /\(…\)\d|\[\d+\]|&[a-z]+;|<|�/);
 });
 
 test("tables and transition notes after the last article stay out, and so does a bare footnote digit", () => {

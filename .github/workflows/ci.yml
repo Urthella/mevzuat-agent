@@ -22,4 +22,9 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      # A pull request is judged by main's questions and baseline, not by its own.
+      - if: github.event_name == 'pull_request'
+        run: |
+          git fetch -q --depth=1 origin "$GITHUB_BASE_REF"
+          if git cat-file -e FETCH_HEAD:golden/baseline.json; then git checkout -q FETCH_HEAD -- golden; fi
       - run: npm run gate
