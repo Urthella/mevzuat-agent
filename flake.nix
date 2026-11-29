@@ -1,5 +1,5 @@
 {
-  description = "agent-memory-sqlite dev shell";
+  description = "mevzuat-agent dev shell";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
