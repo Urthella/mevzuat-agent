@@ -56,7 +56,7 @@ The browser gets the same 24 and 16, missing the same four.
 - **The marked line is right in 19 of those 24** (held out: 8 of 10), so it's where to start reading. The article is
   always shown whole.
 - **No score tells when the laws hold no answer.** Over seven such questions, every score separated
-  them only somewhat (AUC 0.62 to 0.77). So every result says what was searched and that the answer
+  them only somewhat (AUC 0.62 to 0.77; over the three held out, 0.72 to 0.92). So every result says what was searched and that the answer
   may be elsewhere.
 - **28 questions are few.** One is 3.6 points; a difference of one means nothing, and 12 are fewer still.
 
