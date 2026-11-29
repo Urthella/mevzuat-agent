@@ -18,7 +18,7 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: /home/runner/models
-          key: models-${{ hashFiles('src/embed.ts', 'src/rerank.ts') }}
+          key: models-${{ hashFiles('src/pins.ts') }}
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
@@ -27,4 +27,23 @@ jobs:
         run: |
           git fetch -q --depth=1 origin "$GITHUB_BASE_REF"
           if git cat-file -e FETCH_HEAD:golden/baseline.json; then git checkout -q FETCH_HEAD -- golden; fi
+      - run: npm run site
       - run: npm run gate
+      - if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.out.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - id: out
+        uses: actions/deploy-pages@v5

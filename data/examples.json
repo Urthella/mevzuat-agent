@@ -1,0 +1,132 @@
+[
+ {
+  "soru": "Fazla mesai ücreti ne kadar?",
+  "not": "Bilinen hata: ilk maddedeki işaret yanlış fıkrada, özel bir durumu gösteriyor. Maddenin tamamını okuyun.",
+  "found": [
+   {
+    "id": "4857/41",
+    "line": 2
+   },
+   {
+    "id": "4857/40",
+    "line": 0
+   },
+   {
+    "id": "4857/102",
+    "line": 3
+   },
+   {
+    "id": "4857/46",
+    "line": 0
+   },
+   {
+    "id": "4857/49",
+    "line": 2
+   }
+  ]
+ },
+ {
+  "soru": "Aldığım ürün bozuk çıktı, ne yapabilirim?",
+  "not": "",
+  "found": [
+   {
+    "id": "6502/74",
+    "line": 0
+   },
+   {
+    "id": "6502/10",
+    "line": 2
+   },
+   {
+    "id": "6502/15",
+    "line": 0
+   },
+   {
+    "id": "6502/11",
+    "line": 6
+   },
+   {
+    "id": "6502/77",
+    "line": 18
+   }
+  ]
+ },
+ {
+  "soru": "Hakkımda hangi bilgilerin tutulduğunu öğrenebilir miyim?",
+  "not": "",
+  "found": [
+   {
+    "id": "6698/6",
+    "line": 0
+   },
+   {
+    "id": "6698/11",
+    "line": 3
+   },
+   {
+    "id": "6698/5",
+    "line": 7
+   },
+   {
+    "id": "6698/geçici-2",
+    "line": 1
+   },
+   {
+    "id": "6698/28",
+    "line": 5
+   }
+  ]
+ },
+ {
+  "soru": "Hafta tatilinde çalışırsam ne olur?",
+  "not": "",
+  "found": [
+   {
+    "id": "4857/46",
+    "line": 7
+   },
+   {
+    "id": "4857/55",
+    "line": 4
+   },
+   {
+    "id": "4857/44",
+    "line": 0
+   },
+   {
+    "id": "4857/64",
+    "line": 0
+   },
+   {
+    "id": "4857/14",
+    "line": 1
+   }
+  ]
+ },
+ {
+  "soru": "Ev sahibim kirayı ne kadar artırabilir?",
+  "not": "Bilinen durum: kira artışı bu üç kanunda düzenlenmez. Arama bunu anlayamaz, yine de en yakın beş maddeyi getirir.",
+  "found": [
+   {
+    "id": "6502/43",
+    "line": 0
+   },
+   {
+    "id": "6502/45",
+    "line": 0
+   },
+   {
+    "id": "6698/18",
+    "line": 3
+   },
+   {
+    "id": "6502/44",
+    "line": 0
+   },
+   {
+    "id": "6502/77",
+    "line": 12
+   }
+  ]
+ }
+]

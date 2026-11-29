@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs";
+import corpus from "../data/corpus.json" with { type: "json" };
 import type { Article } from "./parse.ts";
 
-const corpus: { fetched: string; articles: Article[] } = JSON.parse(readFileSync(new URL("../data/corpus.json", import.meta.url), "utf8"));
 export const fetched = corpus.fetched;
 /** Articles in force: a repealed one is never an answer. */
-export const articles = corpus.articles.filter((a) => !a.repealed);
+export const articles: Article[] = corpus.articles.filter((a) => !a.repealed);
 
 const NOTE = /^(\(\d+\) )?\([^()]*(Mülga|İptal)[^()]*\)$/;
 /** An article's lines, each with its heading, for matching one rule rather than the whole article. */

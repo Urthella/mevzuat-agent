@@ -12,15 +12,21 @@
     "vectors": "node scripts/build-vectors.ts",
     "eval": "node scripts/eval.ts",
     "gate": "node scripts/gate.ts",
+    "examples": "node scripts/build-examples.ts",
+    "site": "node scripts/build-web.ts",
     "typecheck": "tsc",
     "test": "node --test test/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
+    "esbuild": "0.28.2",
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.3.0"
+    "@huggingface/transformers": "^4.3.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "agent-memory-sqlite": "github:Urthella/agent-memory-sqlite#f5acf70de20287aba361a0c4a6bf3d15c3889b1c",
+    "zod": "4.6.7"
   },
   "description": "Finds candidate articles in three Turkish laws for a plain-language question, measured on a golden set fixed before the search was written"
 }

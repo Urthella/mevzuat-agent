@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://huggingface.co https://*.hf.co; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Üç Türk kanununda soruya en yakın maddeleri bulur, maddenin tamamını gösterir. Hukuki tavsiye değildir.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b5563" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c4450" media="(prefers-color-scheme: dark)">
+<title>mevzuat-agent</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alfa-slab-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="desk.js"></script>
+</head>
+<body class="desk">
+<div class="side">
+  <header><a class="brand" href="./">mevzuat<span>agent</span></a><a href="eval.html">Ne kadar doğru?</a></header>
+  <form id="ask">
+    <label for="question">Sorunuz</label>
+    <textarea id="question" rows="2" maxlength="300" autocomplete="off" aria-describedby="error" placeholder="Örneğin: Yıllık iznim kaç gün?"></textarea>
+    <button class="go" type="submit">Maddeleri bul</button>
+    <p id="error" role="alert"></p>
+  </form>
+  <section id="consent" hidden aria-labelledby="consent-title">
+    <h2 id="consent-title" tabindex="-1">Önce modeller inmeli</h2>
+    <p>Kendi sorunuzu aramak için bir kez yaklaşık <strong>285 MB</strong> indirilir. Mobil verideyseniz Wi-Fi bekleyin. Arama bu cihazda çalışır, sorunuz dışarı gitmez. Modeller huggingface.co adresinden iner ve bu tarayıcıda kalır; istediğinizde silebilirsiniz.</p>
+    <div class="row"><button class="go" id="yes" type="button">İndir ve ara</button><button class="plain" id="no" type="button">Vazgeç</button></div>
+  </section>
+  <section id="running" hidden>
+    <p><span id="status" role="status"></span> <span id="count" aria-hidden="true"></span></p>
+    <progress id="bar" aria-labelledby="status"></progress>
+    <button class="plain" id="stop" type="button">Durdur</button>
+  </section>
+  <nav id="results" hidden aria-labelledby="results-title">
+    <h2 id="results-title" tabindex="-1">Bakılacak maddeler</h2>
+    <p id="note" hidden></p>
+    <ol id="candidates"></ol>
+    <p class="scope">Cevap başka bir kanunda veya yönetmelikte olabilir. Hukuki tavsiye değildir.</p>
+  </nav>
+  <details id="ready" open>
+    <summary><h2>İndirmeden deneyin</h2></summary>
+    <ul id="examples"></ul>
+  </details>
+  <footer>
+    <p>Yalnızca İş (4857), Tüketici (6502) ve KVKK (6698) kanunlarında arar; metinler 29 Kasım 2026 tarihlidir. Cevap başka bir kanunda veya yönetmelikte olabilir. <strong>Hukuki tavsiye değildir.</strong></p>
+    <button class="plain" id="remove" type="button" hidden>İndirilen modelleri sil</button>
+  </footer>
+</div>
+<main>
+  <section id="empty">
+    <h1>Kanunu kendiniz okuyun.</h1>
+    <ul class="bands"><li data-law="4857"><b>4857</b><span>İş Kanunu</span></li><li data-law="6502"><b>6502</b><span>Tüketici Kanunu</span></li><li data-law="6698"><b>6698</b><span>KVKK</span></li></ul>
+    <div class="column">
+    <p>Sorunuzu gündelik dille yazın. Size cevap vermez; cevabın olabileceği maddeleri bulur ve her birini baştan sona gösterir.</p>
+    <p>Neden cevap vermiyor? Denediğimiz bir yapay zekâ, doğru maddeyi okuduğu hâlde, dört yıllık çalışana 26 gün izin hakkı olduğunu söyledi. Kanunda 14 gün yazıyor. Alıntısı gerçekti, sonucu yanlıştı.</p>
+    </div>
+  </section>
+  <article id="article" hidden aria-labelledby="heading">
+    <header><div id="numeral" aria-hidden="true"></div><h1 id="heading" tabindex="-1"></h1><p id="where"></p></header>
+    <div class="column">
+      <button class="plain" id="up" type="button">Aramaya dön</button>
+      <a class="plain" id="tomark" href="#isaret">Soruya en çok benzeyen yere git</a>
+      <div id="text"></div>
+      <p class="scope">Cevap başka bir maddede, kanunda veya yönetmelikte olabilir. Hukuki tavsiye değildir.</p>
+      <div class="row"><button class="plain" id="back" type="button">Aday maddelere dön</button><a class="plain" id="next" href="#">Sıradaki aday</a></div>
+    </div>
+  </article>
+</main>
+</body>
+</html>
