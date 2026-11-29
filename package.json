@@ -4,7 +4,23 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=24" },
-  "scripts": { "corpus": "node scripts/build-corpus.ts", "typecheck": "tsc", "test": "node --test test/*.test.ts" },
-  "devDependencies": { "@types/node": "^24.19.2", "typescript": "^7.0.2" }
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "corpus": "node scripts/build-corpus.ts",
+    "vectors": "node scripts/build-vectors.ts",
+    "eval": "node scripts/eval.ts",
+    "gate": "node scripts/gate.ts",
+    "typecheck": "tsc",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.0"
+  },
+  "description": "Finds candidate articles in three Turkish laws for a plain-language question, measured on a golden set fixed before the search was written"
 }
