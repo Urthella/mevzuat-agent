@@ -39,10 +39,10 @@ export async function search(question: string, models: Models): Promise<Found[]>
   return byBest(scores, near).slice(0, SHOWN).map((p) => ({ article: byId.get(p.id)!, line: p.at, score: p.score }));
 }
 
-export function describe(found: Found[]): string {
-  const parts = found.map(({ article: a, line }, i) => {
-    const text = a.text.split("\n").map((l, at) => `${at === line ? "  > " : "    "}${l}`);
-    return [`${i + 1}. ${a.id} ${a.heading}`, ...text, ...a.footnotes.map((f) => `    dipnot: ${f}`)].join("\n");
-  });
-  return [...parts, SCOPE].join("\n\n");
-}
+export interface Shown { id: string; heading: string; lines: string[]; line: number; footnotes: string[] }
+export const shown = ({ article: a, line }: Found): Shown => ({ id: a.id, heading: a.heading, lines: a.text.split("\n"), line, footnotes: a.footnotes });
+
+export const layout = (laws: Shown[]): string =>
+  laws.map((a, i) => [`${i + 1}. ${a.id} ${a.heading}`, ...a.lines.map((l, at) => `${at === a.line ? "  > " : "    "}${l}`), ...a.footnotes.map((f) => `    dipnot: ${f}`)].join("\n")).join("\n\n");
+
+export const describe = (found: Found[]): string => [layout(found.map(shown)), SCOPE].filter(Boolean).join("\n\n");

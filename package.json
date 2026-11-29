@@ -23,7 +23,10 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.3.0"
+    "@huggingface/transformers": "^4.3.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "agent-memory-sqlite": "github:Urthella/agent-memory-sqlite#f5acf70de20287aba361a0c4a6bf3d15c3889b1c",
+    "zod": "4.6.7"
   },
   "description": "Finds candidate articles in three Turkish laws for a plain-language question, measured on a golden set fixed before the search was written"
 }
