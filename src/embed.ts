@@ -1,7 +1,7 @@
 // multilingual-e5-small (MIT, intfloat), 8-bit, on the CPU.
 import { type FeatureExtractionPipeline, pipeline } from "@huggingface/transformers";
 import { pin } from "./hub.ts";
-import { E5 } from "./vectors.ts";
+import { E5 } from "./e5.ts";
 
 let model: Promise<FeatureExtractionPipeline> | undefined;
 

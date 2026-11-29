@@ -8,7 +8,8 @@ import { embed } from "../src/embed.ts";
 import { auc, measure, rrf } from "../src/metrics.ts";
 import { type Reranker, reranker } from "../src/rerank.ts";
 import { search } from "../src/search.ts";
-import { dot, vectors as saved } from "../src/vectors.ts";
+import { dot } from "../src/e5.ts";
+import { vectors as saved } from "../src/vectors.ts";
 
 const split = process.argv.includes("--held-out") ? "test" : "tune";
 const questions = golden.filter((q) => q.split === split);

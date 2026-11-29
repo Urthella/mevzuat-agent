@@ -12,11 +12,14 @@
     "vectors": "node scripts/build-vectors.ts",
     "eval": "node scripts/eval.ts",
     "gate": "node scripts/gate.ts",
+    "examples": "node scripts/build-examples.ts",
+    "site": "node scripts/build-web.ts",
     "typecheck": "tsc",
     "test": "node --test test/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
+    "esbuild": "0.28.2",
     "typescript": "^7.0.2"
   },
   "dependencies": {

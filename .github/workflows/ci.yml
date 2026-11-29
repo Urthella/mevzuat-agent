@@ -27,4 +27,5 @@ jobs:
         run: |
           git fetch -q --depth=1 origin "$GITHUB_BASE_REF"
           if git cat-file -e FETCH_HEAD:golden/baseline.json; then git checkout -q FETCH_HEAD -- golden; fi
+      - run: npm run site
       - run: npm run gate

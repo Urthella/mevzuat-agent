@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Ne kadar doğru? (mevzuat-agent)</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="report">
+<header>
+  <nav><a class="brand" href="./">mevzuat<span>agent</span></a><a href="./">Aramaya dön</a></nav>
+  <h1>{{of}} sorunun {{hits}} tanesinde doğru madde ilk beşte.</h1>
+  <p>Kalan sorularda arama, doğru maddeyi hiç göstermedi. Sorular, arama yazılmadan önce sabitlendi. Onları bir yapay zekâ yazdı, hiçbir hukukçu denetlemedi.</p>
+</header>
+<main>
+  <h2>Denenen yöntemler</h2>
+  <div class="wide"><table><thead><tr><th scope="col">Yöntem</th><th scope="col" class="n">İlk sırada</th><th scope="col" class="n">İlk beşte</th></tr></thead><tbody>{{table}}</tbody></table></div>
+  <p>{{of}} soru azdır: bir sorunun payı 3,6 puandır, bir soruluk fark bir şey söylemez.</p>
+  <h2>İşaretlenen yer</h2>
+  <p>Doğru madde bulunduğunda işaret 24 sorunun 19 tanesinde doğru satırdaydı. Kalanlarda başka bir satırı, örneğin kural yerine istisnayı gösterdi. Bu yüzden sayfa hep maddenin tamamını açar.</p>
+  <h2>İlk sürüm ve bugünkü</h2>
+  <p>İlk sürüm yalnızca ortak sözcük arıyordu. Bugünkü önce anlamca yakın 40 satırı bulur, sonra soruyla birlikte yeniden okur.</p>
+  <div class="wide"><table><thead><tr><th scope="col">Soru</th><th scope="col">İlk sürüm</th><th scope="col">Bugünkü</th></tr></thead><tbody>{{each}}</tbody></table></div>
+  <h2>Bilmesi gerekenler</h2>
+  <ul>
+    <li>Arama, cevabın bu üç kanunda olmadığını anlayamaz. Ölçülen hiçbir puan bunu ayırmadı. Her sonuçta bu yüzden uyarı vardır.</li>
+    <li>Metinler 29 Kasım 2026 tarihlidir. Yönetmelik, yargı kararı ve başka kanun yoktur.</li>
+    <li>Tutarlar her yıl değişir ve bazen yalnızca dipnotta yazar.</li>
+  </ul>
+</main>
+</body>
+</html>
